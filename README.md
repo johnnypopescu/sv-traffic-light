@@ -1,38 +1,40 @@
 # Traffic Light FSM
 
-Semafor cu buton de pieton, scris in SystemVerilog. Proiect din CID lab 11 (Automate finite), ETTI UPB.
+*[Română](README.ro.md)*
 
-## Stari
+Traffic light controller with a pedestrian request button, written in SystemVerilog (Digital Integrated Circuits Lab 11 — Finite State Machines, ETTI UPB).
 
-| Stare | Cod | Durata (cicluri) |
+## States
+
+| State | Encoding | Duration (cycles) |
 |---|---|---|
-| ROSU | `00` | 8 |
-| ROSU + GALBEN | `01` | 2 |
-| VERDE | `10` | 8 |
-| GALBEN | `11` | 2 |
+| RED | `00` | 8 |
+| RED + YELLOW | `01` | 2 |
+| GREEN | `10` | 8 |
+| YELLOW | `11` | 2 |
 
-Daca `pedestrian == 1` cand e VERDE, trece imediat la GALBEN.
+If `pedestrian == 1` while in `GREEN`, the FSM transitions immediately to `YELLOW`.
 
-## Iesiri
+## Outputs
 
-- `led_rosu` aprins in starile ROSU si ROSU_GALBEN
-- `led_galben` aprins in starile ROSU_GALBEN si GALBEN
-- `led_verde` aprins in starea VERDE
+- `led_rosu`: active in `RED` and `RED + YELLOW`
+- `led_galben`: active in `RED + YELLOW` and `YELLOW`
+- `led_verde`: active in `GREEN`
 
-## Fisiere
+## Files
 
 - `src/traffic_light.sv`
 - `sim/traffic_light_tb.sv`
 
-## Simulare in Vivado
+## Simulation in Vivado
 
-1. Create New Project, RTL
-2. Add Sources, `src/` si `sim/`
-3. Set `traffic_light_TB` ca top
+1. Create New Project -> RTL Project
+2. Add Sources from `src/` and `sim/`
+3. Set `traffic_light_TB` as simulation top
 4. Run Behavioral Simulation
 
 ## Waveform
 
 ![Traffic Light Waveform](screenshots/traffic_light_waveform.png)
 
-Tranzitiile FSM: `00` -> `01` -> `10` -> `11` -> `00`. La 40ns, `pedestrian_t` devine 1 in VERDE si forteaza tranzitia la GALBEN.
+FSM transitions: `00 -> 01 -> 10 -> 11 -> 00`. At `40ns`, `pedestrian_t` asserts in `GREEN` and forces the transition to `YELLOW`.
